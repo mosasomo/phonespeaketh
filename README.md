@@ -90,7 +90,7 @@ The code uses cross-platform libraries, but it has only been tested on Windows.
 ## Acknowledgements
 
 PhoneSpeaketh was inspired by [AudioRelay](https://audiorelay.net). If it suits your needs,
-please consider supporting them. PhoneSpeaketh is an independent project and isn't affiliated
+please consider supporting them. They have a better app that mine. PhoneSpeaketh is an independent project and isn't affiliated
 with AudioRelay.
 
 ## License
