@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c5c5c"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e5322d"/></marker></defs>
   <rect width="880" height="250" rx="18" fill="#1e1e1e"/>
   <text x="440" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#f2f2f2">Get going in 3 steps</text>
   <g font-size="14" fill="#cfcfcf" text-anchor="middle">
     <g transform="translate(40,70)">
-      <rect width="240" height="150" rx="14" fill="#2a2a2a"/>
-      <circle cx="120" cy="36" r="20" fill="#e5322d"/><text x="120" y="43" font-size="20" font-weight="700" fill="#fff">1</text>
-      <text x="120" y="82" font-size="16" font-weight="700" fill="#f2f2f2">Run it on the computer</text>
-      <text x="120" y="106">Server page → pick a source</text>
-      <text x="120" y="126">and switch it <tspan fill="#3ccf6e" font-weight="700">On</tspan></text>
+      <rect width="220" height="150" rx="14" fill="#2a2a2a"/>
+      <circle cx="110" cy="36" r="20" fill="#e5322d"/><text x="110" y="43" font-size="20" font-weight="700" fill="#fff">1</text>
+      <text x="110" y="82" font-size="16" font-weight="700" fill="#f2f2f2">Run it on the computer</text>
+      <text x="110" y="106">Server page → pick a source</text>
+      <text x="110" y="126">and switch it <tspan fill="#3ccf6e" font-weight="700">On</tspan></text>
     </g>
-    <path d="M288 145h40" stroke="#5c5c5c" stroke-width="3" marker-end="url(#a)"/>
-    <g transform="translate(320,70)">
-      <rect width="240" height="150" rx="14" fill="#2a2a2a"/>
-      <circle cx="120" cy="36" r="20" fill="#e5322d"/><text x="120" y="43" font-size="20" font-weight="700" fill="#fff">2</text>
-      <text x="120" y="82" font-size="16" font-weight="700" fill="#f2f2f2">Open it on the phone</text>
-      <text x="120" y="106">Same Wi-Fi. The computer</text>
-      <text x="120" y="126">appears under Servers</text>
+    <path d="M272 145h44" stroke="#e5322d" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+    <g transform="translate(330,70)">
+      <rect width="220" height="150" rx="14" fill="#2a2a2a"/>
+      <circle cx="110" cy="36" r="20" fill="#e5322d"/><text x="110" y="43" font-size="20" font-weight="700" fill="#fff">2</text>
+      <text x="110" y="82" font-size="16" font-weight="700" fill="#f2f2f2">Open it on the phone</text>
+      <text x="110" y="106">Same Wi-Fi. The computer</text>
+      <text x="110" y="126">appears under Servers</text>
     </g>
-    <path d="M568 145h40" stroke="#5c5c5c" stroke-width="3" marker-end="url(#a)"/>
-    <g transform="translate(600,70)">
-      <rect width="240" height="150" rx="14" fill="#2a2a2a"/>
-      <circle cx="120" cy="36" r="20" fill="#e5322d"/><text x="120" y="43" font-size="20" font-weight="700" fill="#fff">3</text>
-      <text x="120" y="82" font-size="16" font-weight="700" fill="#f2f2f2">Tap it and listen</text>
-      <text x="120" y="106">Not listed? Type the IP</text>
-      <text x="120" y="126">shown on the Server page</text>
+    <path d="M562 145h44" stroke="#e5322d" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+    <g transform="translate(620,70)">
+      <rect width="220" height="150" rx="14" fill="#2a2a2a"/>
+      <circle cx="110" cy="36" r="20" fill="#e5322d"/><text x="110" y="43" font-size="20" font-weight="700" fill="#fff">3</text>
+      <text x="110" y="82" font-size="16" font-weight="700" fill="#f2f2f2">Tap it and listen</text>
+      <text x="110" y="106">Not listed? Type the IP</text>
+      <text x="110" y="126">shown on the Server page</text>
     </g>
   </g>
 </svg>
