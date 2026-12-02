@@ -87,6 +87,12 @@ powershell -ExecutionPolicy Bypass -File android/build.ps1
 
 The code uses cross-platform libraries, but it has only been tested on Windows.
 
+## Acknowledgements
+
+PhoneSpeaketh was inspired by [AudioRelay](https://audiorelay.net). If it suits your needs,
+please consider supporting them. PhoneSpeaketh is an independent project and isn't affiliated
+with AudioRelay.
+
 ## License
 
 [MIT](LICENSE)
