@@ -23,7 +23,7 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check the tag matches Cargo.toml
         run: |
@@ -38,7 +38,7 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item target/release/phonespeaketh.exe dist/PhoneSpeaketh.exe
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -61,6 +61,7 @@ jobs:
           $env:PHONESPEAKETH_KEYSTORE = Join-Path $env:RUNNER_TEMP 'release.jks'
           [IO.File]::WriteAllBytes($env:PHONESPEAKETH_KEYSTORE, [Convert]::FromBase64String($env:KEYSTORE_BASE64))
           ./android/build.ps1
+          Set-Location $env:GITHUB_WORKSPACE
           Copy-Item android/build/PhoneSpeaketh.apk dist/PhoneSpeaketh.apk
           Remove-Item $env:PHONESPEAKETH_KEYSTORE
 
