@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 210" width="880" height="210" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e5322d"/></marker></defs>
+  <rect width="880" height="210" rx="18" fill="#1e1e1e"/>
+  <text x="440" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#f2f2f2">Why the delay is low</text>
+  <g text-anchor="middle" font-size="13" fill="#9a9a9a">
+    <g transform="translate(30,70)"><rect width="140" height="90" rx="12" fill="#2a2a2a"/><text x="70" y="38" font-size="15" font-weight="700" fill="#f2f2f2">Capture</text><text x="70" y="60">sound card</text><text x="70" y="76">or microphone</text></g>
+    <g transform="translate(200,70)"><rect width="140" height="90" rx="12" fill="#2a2a2a"/><text x="70" y="38" font-size="15" font-weight="700" fill="#f2f2f2">Encode</text><text x="70" y="60">Opus, 5 ms frames</text><text x="70" y="76">(or raw PCM)</text></g>
+    <g transform="translate(370,70)"><rect width="140" height="90" rx="12" fill="#2a2a2a" stroke="#e5322d" stroke-width="2"/><text x="70" y="38" font-size="15" font-weight="700" fill="#f2f2f2">Send</text><text x="70" y="60">UDP on the LAN</text><text x="70" y="76">no retries, no waits</text></g>
+    <g transform="translate(540,70)"><rect width="140" height="90" rx="12" fill="#2a2a2a"/><text x="70" y="38" font-size="15" font-weight="700" fill="#f2f2f2">Jitter buffer</text><text x="70" y="60">0 ms by default,</text><text x="70" y="76">adjustable</text></g>
+    <g transform="translate(710,70)"><rect width="140" height="90" rx="12" fill="#2a2a2a"/><text x="70" y="38" font-size="15" font-weight="700" fill="#f2f2f2">Play</text><text x="70" y="60">speakers, headphones</text><text x="70" y="76">or a virtual mic</text></g>
+    <g stroke="#e5322d" stroke-width="3" marker-end="url(#a)"><path d="M172 115h24"/><path d="M342 115h24"/><path d="M512 115h24"/><path d="M682 115h24"/></g>
+    <text x="440" y="190" font-size="13" fill="#9a9a9a">Small packets and no fixed buffering keep the delay low.</text>
+  </g>
+</svg>

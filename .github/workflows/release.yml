@@ -1,0 +1,72 @@
+# Builds the Windows app and the Android app and publishes them as a GitHub Release.
+#
+# To release: set the same version in Cargo.toml and android/.../Protocol.java, commit, then
+#   git tag v0.2.0
+#   git push origin v0.2.0
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_BASE64    the release keystore, base64-encoded
+#   ANDROID_KEYSTORE_PASSWORD  its password
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches Cargo.toml
+        run: |
+          $tag = '${{ github.ref_name }}'.TrimStart('v')
+          if ((Get-Content Cargo.toml -Raw) -notmatch '(?m)^version\s*=\s*"([^"]+)"') { throw 'No version in Cargo.toml' }
+          if ($Matches[1] -ne $tag) { throw "Tag v$tag does not match Cargo.toml version $($Matches[1])" }
+
+      - name: Build the Windows app
+        run: |
+          rustup update stable --no-self-update
+          cargo build --release --locked
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/phonespeaketh.exe dist/PhoneSpeaketh.exe
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK parts
+        run: |
+          $sdkmanager = Join-Path $env:ANDROID_HOME 'cmdline-tools\latest\bin\sdkmanager.bat'
+          ("y`n" * 20) | & $sdkmanager --licenses | Out-Null
+          & $sdkmanager 'platforms;android-36' 'build-tools;36.1.0'
+          if ($LASTEXITCODE -ne 0) { throw 'sdkmanager failed' }
+
+      - name: Build the Android app
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PHONESPEAKETH_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if (-not $env:KEYSTORE_BASE64 -or -not $env:PHONESPEAKETH_KEYSTORE_PASS) {
+            throw 'The ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD secrets are not set'
+          }
+          $env:PHONESPEAKETH_KEYSTORE = Join-Path $env:RUNNER_TEMP 'release.jks'
+          [IO.File]::WriteAllBytes($env:PHONESPEAKETH_KEYSTORE, [Convert]::FromBase64String($env:KEYSTORE_BASE64))
+          ./android/build.ps1
+          Copy-Item android/build/PhoneSpeaketh.apk dist/PhoneSpeaketh.apk
+          Remove-Item $env:PHONESPEAKETH_KEYSTORE
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create '${{ github.ref_name }}' dist/PhoneSpeaketh.exe dist/PhoneSpeaketh.apk `
+            --title "PhoneSpeaketh ${{ github.ref_name }}" --generate-notes

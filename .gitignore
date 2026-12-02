@@ -1,0 +1,20 @@
+# Rust build output
+/target/
+
+# Android build output and signing keys
+/android/build/
+*.keystore
+*.jks
+
+# Local tool settings
+/.claude/
+
+# Old screenshots (contain local device names); add new ones under docs/ when ready
+/shots/
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

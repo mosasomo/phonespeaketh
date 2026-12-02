@@ -1,0 +1,40 @@
+[package]
+name = "phonespeaketh"
+version = "0.1.0"
+edition = "2024"
+description = "Stream computer audio to other computers on the local network"
+
+[dependencies]
+cpal = "0.18.2"
+crossbeam-channel = "0.5.17"
+eframe = { version = "0.37.0", default-features = false, features = ["default_fonts", "glow"] }
+if-addrs = "0.15.0"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+parking_lot = "0.13.0"
+rtrb = "0.4.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+socket2 = { version = "0.6.5", features = ["all"] }
+tray-icon = "0.27.0"
+unsafe-libopus = "0.2.0"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56.0"
+
+# Debug builds stay usable: the audio codec and UI libraries are always optimised.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[build-dependencies]
+embed-resource = "3.0.12"
+image = { version = "0.25.10", default-features = false, features = ["png", "ico"] }
