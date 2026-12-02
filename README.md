@@ -30,7 +30,7 @@ Both are on the **[Releases page](../../releases/latest)**.
 
 ## Quick start
 
-![Run it on the computer, open it on the phone, tap the computer to listen](docs/quick-start.svg)
+<img src="docs/quick-start.png" alt="Run it on the computer, open it on the phone, tap the computer to listen" width="700">
 
 1. Run PhoneSpeaketh on the computer whose sound you want to share. On the **Server** page, choose
    a source (usually *System default*) and make sure the server is **On**.
