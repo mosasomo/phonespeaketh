@@ -93,6 +93,3 @@ PhoneSpeaketh was inspired by [AudioRelay](https://audiorelay.net). If it suits 
 please consider supporting them. They have a better app that mine. PhoneSpeaketh is an independent project and isn't affiliated
 with AudioRelay.
 
-## License
-
-[MIT](LICENSE)
