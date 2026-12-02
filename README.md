@@ -6,7 +6,7 @@
 
 <p align="center">
   Play your computer's sound on your phone or another computer over your home network, with low delay.<br>
-  Free and open source. No account and no device limit.
+  Free and open source.
 </p>
 
 <p align="center">
